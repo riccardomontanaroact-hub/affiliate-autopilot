@@ -1,0 +1,26 @@
+name: VORLI Originals checks
+on:
+  push:
+    branches: [vorli/originals-local-library-20261128]
+    paths:
+      - 'preview/vorli-next/**'
+      - 'tests/test_vorli_originals.py'
+      - '.github/workflows/vorli-originals-checks.yml'
+  pull_request:
+    branches: [vorli/matrix-ci-complete-20261123]
+    paths:
+      - 'preview/vorli-next/**'
+      - 'tests/test_vorli_originals.py'
+      - '.github/workflows/vorli-originals-checks.yml'
+permissions:
+  contents: read
+jobs:
+  originals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run offline library regression tests
+        run: python3 -m unittest discover -s tests -p test_vorli_originals.py -v
