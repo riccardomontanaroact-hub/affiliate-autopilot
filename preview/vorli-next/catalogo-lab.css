@@ -67,3 +67,24 @@ nav{display:flex;flex-wrap:wrap;gap:4px 16px}nav a{color:#dcecff;text-decoration
   .guide-card h3{font-size:16pt;margin:0 0 2mm}
   .guide-card li{margin:2mm 0}
 }
+
+/* Narrow-screen and keyboard refinements for the Lab catalog and library. */
+@media screen {
+  .hero-grid > *, .stats > *, .filters > *, .section-heading > * { min-width: 0; }
+  .tile:focus-within { border-color: var(--cyan); }
+  .resource-body a, .category-link { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .device small { text-align: center; padding-inline: 8px; overflow-wrap: anywhere; }
+  .stat strong, .stat span, .status { overflow-wrap: anywhere; }
+  .status { white-space: normal; display: inline-block; }
+  .field input, .field select { min-width: 0; }
+}
+@media screen and (max-width: 380px) {
+  .stats { grid-template-columns: 1fr; gap: 8px; margin-top: 16px; }
+  .stat { display: flex; align-items: baseline; gap: 12px; }
+  .stat span { font-size: 13px; }
+  .hero h1 { font-size: clamp(32px, 11vw, 42px); overflow-wrap: anywhere; }
+  .hero .button { display: flex; width: 100%; margin-inline: 0; text-align: center; }
+  .hero-art { overflow: hidden; }
+  .section-heading { overflow-wrap: anywhere; }
+}
